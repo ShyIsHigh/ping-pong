@@ -6,9 +6,22 @@ from threading import Thread
 # ---ПУГАМЕ НАЛАШТУВАННЯ ---
 WIDTH, HEIGHT = 800, 600
 init()
+
+mixer.init()
+
 screen = display.set_mode((WIDTH, HEIGHT))
 clock = time.Clock()
 display.set_caption("Пінг-Понг")
+
+image_bg = image.load("background.jpg").convert_alpha()
+image_bg = transform.scale(image_bg, (WIDTH, HEIGHT))
+
+
+background_music = "My_Life_Be_Like.mp3"
+mixer.music.load(background_music)
+mixer.music.set_volume(0.5)
+mixer.music.play(-1)
+
 # ---СЕРВЕР ---
 def connect_to_server():
     while True:
